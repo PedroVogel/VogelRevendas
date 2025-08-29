@@ -89,3 +89,96 @@ INSERT INTO instrumentos (nome, tipo, marca, preco, usado) VALUES
 SELECT * FROM vw_vendas_detalhadas;
 SELECT * FROM vw_pagamentos_status;
 
+SELECT * FROM instrumentos
+WHERE marca LIKE '%Yamaha%';
+
+EXPLAIN SELECT * FROM instrumentos
+WHERE marca LIKE '%Yamaha%';
+
+
+CREATE INDEX idx_instrumentos_marca ON instrumentos(marca);
+
+EXPLAIN SELECT * FROM instrumentos
+WHERE marca LIKE '%Yamaha%';
+
+ALTER TABLE clientes
+ALTER COLUMN nome TYPE INT USING nome::INT;
+
+ALTER TABLE clientes
+ALTER COLUMN id TYPE VARCHAR USING id::VARCHAR;
+
+
+CREATE USER joao WITH PASSWORD 'senhaSegura123';
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO joao;
+
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO joao;
+
+CREATE USER maria WITH PASSWORD 'senhaSegura456';
+
+GRANT SELECT ON instrumentos TO maria;
+
+SELECT * FROM instrumentos;  
+
+SELECT * FROM clientes;      
+
+INSERT INTO instrumentos (...) VALUES (...); 
+
+SELECT c.nome, v.id, v.data_venda
+FROM clientes c
+INNER JOIN vendas v ON c.id = v.cliente_id;
+
+SELECT c.nome, v.id, v.data_venda
+FROM clientes c
+LEFT JOIN vendas v ON c.id = v.cliente_id;
+
+SELECT c.nome, v.id, v.data_venda
+FROM clientes c
+RIGHT JOIN vendas v ON c.id = v.cliente_id;
+
+SELECT v.id, p.valor_pago
+FROM vendas v
+INNER JOIN pagamentos p ON v.id = p.venda_id;
+
+SELECT v.id, p.valor_pago
+FROM vendas v
+LEFT JOIN pagamentos p ON v.id = p.venda_id;
+
+SELECT v.id, p.valor_pago
+FROM vendas v
+RIGHT JOIN pagamentos p ON v.id = p.venda_id;
+
+SELECT v.id, i.nome
+FROM vendas v
+INNER JOIN instrumentos_vendas iv ON v.id = iv.venda_id
+INNER JOIN instrumentos i ON i.id = iv.instrumento_id;
+
+SELECT v.id, i.nome
+FROM vendas v
+LEFT JOIN instrumentos_vendas iv ON v.id = iv.venda_id
+LEFT JOIN instrumentos i ON i.id = iv.instrumento_id;
+
+SELECT v.id, i.nome
+FROM vendas v
+RIGHT JOIN instrumentos_vendas iv ON v.id = iv.venda_id
+RIGHT JOIN instrumentos i ON i.id = iv.instrumento_id;
+
+SELECT c.nome, p.valor_pago
+FROM clientes c
+INNER JOIN vendas v ON c.id = v.cliente_id
+INNER JOIN pagamentos p ON v.id = p.venda_id;
+
+SELECT c.nome, p.valor_pago
+FROM clientes c
+LEFT JOIN vendas v ON c.id = v.cliente_id
+LEFT JOIN pagamentos p ON v.id = p.venda_id;
+
+SELECT c.nome, p.valor_pago
+FROM clientes c
+RIGHT JOIN vendas v ON c.id = v.cliente_id
+RIGHT JOIN pagamentos p ON v.id = p.venda_id;
+
+UPDATE clientes
+SET telefone = NULL
+WHERE id IN (1, 2, 3);
+
